@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mzansi 241 — Démo interactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c; --bg2:#101015; --gold:#d4af37; --gold-soft:#ecd07a;
+    --ink:#f6f6f8; --muted:#9b9ba6; --card:#15151b; --line:#26262f;
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'Manrope',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);overflow-x:hidden}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(10,10,12,.72);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:1px}
+  .logo .n{color:var(--gold)}
+  .nav-links{display:flex;gap:26px;position:relative}
+  .nav-links a{font-size:13.5px;font-weight:600;color:var(--muted);padding:6px 2px;position:relative;transition:color .25s}
+  .nav-links a:hover,.nav-links a.active{color:var(--ink)}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:width .3s ease}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .nav-cta{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1407;
+    font-weight:800;font-size:13px;padding:9px 16px;border-radius:10px;transition:transform .2s,filter .2s}
+  .nav-cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
+  @media(max-width:680px){.nav-links{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:96px 0 70px;text-align:center;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;
+    background:radial-gradient(900px 420px at 50% -10%,#23231c 0%,transparent 62%),
+               radial-gradient(600px 300px at 80% 10%,#1d1a10 0%,transparent 60%);
+    z-index:-1}
+  .eyebrow{color:var(--gold);font-weight:700;letter-spacing:4px;font-size:12px;text-transform:uppercase}
+  .hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(38px,7vw,76px);line-height:1.02;margin:16px 0 10px}
+  .hero h1 .it{font-style:italic;color:var(--gold-soft)}
+  .hero p{color:var(--muted);font-size:clamp(15px,2.4vw,18px);max-width:560px;margin:0 auto 26px}
+  .hero-cta{display:inline-flex;gap:12px}
+  .btn-primary{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1407;font-weight:800;
+    padding:14px 26px;border-radius:12px;transition:transform .2s,box-shadow .3s}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(212,175,55,.28)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);font-weight:700;padding:14px 24px;border-radius:12px;transition:border-color .25s,background .25s}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(212,175,55,.06)}
+  .scroll-cue{margin-top:46px;color:var(--muted);font-size:12px;letter-spacing:2px;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  /* staggered entrance */
+  .rise{opacity:0;transform:translateY(22px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}.d4{animation-delay:.46s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ---------- SECTION TITLES ---------- */
+  .sec{padding:66px 0}
+  .sec-head{text-align:center;margin-bottom:34px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(28px,4.5vw,44px);font-weight:700}
+  .sec-head h2 span{color:var(--gold)}
+  .sec-head p{color:var(--muted);margin-top:8px}
+
+  /* ---------- FILTER ---------- */
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--muted);font-family:var(--sans);
+    font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;cursor:pointer;transition:all .25s}
+  .chip:hover{color:var(--ink);border-color:#3a3a44}
+  .chip.active{background:var(--gold);border-color:var(--gold);color:#1a1407}
+
+  /* ---------- PRODUCT GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    transform-style:preserve-3d;transition:box-shadow .35s,border-color .35s,opacity .4s,transform .4s;will-change:transform;perspective:1000px}
+  .card:hover{box-shadow:0 34px 64px rgba(0,0,0,.6);border-color:#3c3c47}
+  .card.hide{opacity:0;transform:scale(.92);pointer-events:none;position:absolute;width:0;height:0;overflow:hidden;padding:0;margin:0;border:0}
+  .media{position:relative;aspect-ratio:4/5;background:#ececed;overflow:hidden;transform:translateZ(40px)}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .6s}
+  .media .real{opacity:0}
+  .card:hover .media .studio{opacity:0;transform:scale(1.04)}
+  .card:hover .media .real{opacity:1;transform:scale(1.04)}
+  .tag-real{position:absolute;left:12px;bottom:12px;background:rgba(10,10,12,.78);color:var(--gold-soft);
+    font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .4s;z-index:3}
+  .card:hover .tag-real{opacity:1}
+  .badge{position:absolute;top:13px;right:13px;background:#1f7a44;color:#fff;font-size:11px;font-weight:700;
+    padding:6px 12px;border-radius:999px;z-index:3}
+  .body{padding:18px 18px 22px;transform:translateZ(22px)}
+  .cat{color:var(--gold);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+  .name{font-family:var(--serif);font-size:19px;font-weight:700;margin:7px 0 3px}
+  .meta{color:var(--muted);font-size:12.5px;margin-bottom:13px}
+  .price{font-size:21px;font-weight:800}
+  .price .cur{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:4px}
+  .btn-buy{display:block;text-align:center;margin-top:15px;padding:13px;border-radius:12px;font-weight:800;font-size:14px;
+    background:#1d1d24;color:var(--ink);border:1px solid var(--line);transition:all .25s}
+  .btn-buy:hover{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1407;border-color:transparent}
+
+  /* ---------- WHY STRIP ---------- */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:760px){.why{grid-template-columns:1fr}}
+  .feat{background:linear-gradient(180deg,#14141a,#0e0e12);border:1px solid var(--line);border-radius:16px;padding:26px;transition:transform .3s,border-color .3s}
+  .feat:hover{transform:translateY(-5px);border-color:var(--gold)}
+  .feat .ic{font-size:26px}
+  .feat h3{font-family:var(--serif);font-size:20px;margin:12px 0 6px}
+  .feat p{color:var(--muted);font-size:14px;line-height:1.5}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--muted);font-size:13px}
+  footer b{color:var(--ink)}
+  .demo-flag{position:fixed;left:12px;bottom:12px;z-index:99;background:rgba(212,175,55,.14);color:var(--gold-soft);
+    border:1px solid rgba(212,175,55,.3);font-size:11px;font-weight:700;padding:7px 12px;border-radius:999px}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">MZANSI <span class="n">241</span></div>
+    <div class="nav-links">
+      <a href="#collection" class="active">Collection</a>
+      <a href="#pourquoi">Pourquoi nous</a>
+      <a href="#collection">Femme</a>
+      <a href="#collection">Homme</a>
+      <a href="#collection">Enfant</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/24104349552" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow rise d1">Afrique du Sud → Gabon</div>
+    <h1 class="rise d2">Le Sud, <span class="it">au 241.</span></h1>
+    <p class="rise d3">La mode d'Afrique du Sud, à prix accessible, livrée partout au Gabon. Commandez en deux messages sur WhatsApp.</p>
+    <div class="hero-cta rise d4">
+      <a class="btn-primary" href="#collection">Voir la collection</a>
+      <a class="btn-ghost" href="https://wa.me/24104349552" target="_blank" rel="noopener">Recevoir les promos</a>
+    </div>
+    <div class="scroll-cue">↓ DÉFILER</div>
+  </div>
+</header>
+
+<section class="sec" id="collection">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Collection <span>Prestige</span></h2>
+      <p>Survolez une pièce pour voir la photo réelle — ce que vous voyez est ce que vous recevez.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="chip active" data-f="all">Tout</button>
+      <button class="chip" data-f="costume">Costumes</button>
+      <button class="chip" data-f="smoking">Smokings</button>
+      <button class="chip" data-f="veste">Vestes</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="pourquoi" style="background:linear-gradient(180deg,#0c0c10,#0a0a0c)">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Pourquoi <span>Mzansi 241</span></h2></div>
+    <div class="why">
+      <div class="feat reveal"><div class="ic">🇿🇦</div><h3>Tendance sud-africaine</h3><p>Des pièces sourcées à Johannesburg, introuvables ailleurs au Gabon.</p></div>
+      <div class="feat reveal"><div class="ic">🚚</div><h3>Livré partout au Gabon</h3><p>Logistique intégrée : des délais et des prix que personne ne suit.</p></div>
+      <div class="feat reveal"><div class="ic">💬</div><h3>Tout sur WhatsApp</h3><p>Catalogue, réservation, paiement, livraison — dans une seule conversation.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>MZANSI 241</b> — L'Afrique du Sud, livrée à Libreville.</div>
+</footer>
+
+<div class="demo-flag">⚡ Démo interactive — exemple de niveau visé</div>
+
+<script>
+  const WA = "24104349552";
+  const PRODUITS = [
+    {nom:"Costume 3 Pièces à Carreaux", cat:"costume", catLabel:"Costume — Prestige", meta:"Bleu-gris · Slim fit",
+     prix:85000, studio:"https://files.catbox.moe/jgoefw.jpg", real:"https://files.catbox.moe/juavb8.jpg"},
+    {nom:"Smoking à Revers Velours", cat:"smoking", catLabel:"Smoking — Cérémonie", meta:"Noir · pochette dorée",
+     prix:85000, studio:"https://files.catbox.moe/r7u9gi.jpg", real:"https://files.catbox.moe/drxel5.jpg"},
+    {nom:"Veste Safari à Boutons Dorés", cat:"veste", catLabel:"Veste — Casual chic", meta:"Bleu marine · coupe droite",
+     prix:65000, studio:"https://files.catbox.moe/4zbrmg.jpg", real:"https://files.catbox.moe/78aoiv.jpg"},
+  ];
+  const fcfa = n => n.toLocaleString('fr-FR').replace(/ /g,' ') + " ";
+  const grid = document.getElementById('grid');
+
+  PRODUITS.forEach(p=>{
+    const msg = encodeURIComponent(`Bonjour Mzansi 241, je réserve : ${p.nom} (${fcfa(p.prix)}FCFA).`);
+    const el = document.createElement('article');
+    el.className='card reveal'; el.dataset.cat=p.cat;
+    el.innerHTML=`
+      <div class="media">
+        <span class="badge">DISPONIBLE</span>
+        <span class="tag-real">📸 Photo réelle du produit</span>
+        <img class="studio" src="${p.studio}" alt="${p.nom}" loading="lazy">
+        <img class="real" src="${p.real}" alt="${p.nom} (photo réelle)" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="cat">${p.catLabel}</div>
+        <div class="name">${p.nom}</div>
+        <div class="meta">${p.meta}</div>
+        <div class="price">${fcfa(p.prix)}<span class="cur">FCFA</span></div>
+        <a class="btn-buy" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+      </div>`;
+    grid.appendChild(el);
+  });
+
+  /* 3D tilt */
+  function bindTilt(){
+    document.querySelectorAll('.card').forEach(card=>{
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+        card.style.transform=`rotateY(${px*7}deg) rotateX(${-py*7}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave',()=>{card.style.transform='';});
+    });
+  }
+  bindTilt();
+
+  /* filter */
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const f=chip.dataset.f;
+      document.querySelectorAll('.card').forEach(card=>{
+        const show = (f==='all'||card.dataset.cat===f);
+        card.classList.toggle('hide',!show);
+      });
+    });
+  });
+
+  /* scroll reveal */
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((en,i)=>{ if(en.isIntersecting){ en.target.style.transitionDelay=(i*60)+'ms'; en.target.classList.add('in'); io.unobserve(en.target);} });
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* nav active state */
+  const navlinks=[...document.querySelectorAll('.nav-links a')];
+  window.addEventListener('scroll',()=>{
+    const y=window.scrollY+90;
+    const sections=['collection','pourquoi'];
+    let cur='collection';
+    sections.forEach(id=>{const s=document.getElementById(id); if(s&&s.offsetTop<=y)cur=id;});
+    navlinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  });
+</script>
+</body>
+</html>
