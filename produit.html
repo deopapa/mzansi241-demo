@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mzansi 241 — Costume 3 Pièces à Carreaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c; --gold:#d4af37; --gold-soft:#ecd07a; --wa:#25d366; --wa-d:#1ebe59;
+    --ink:#f6f6f8; --muted:#9b9ba6; --card:#15151b; --line:#26262f;
+    --serif:'Playfair Display',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:84px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,10,12,.72);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-family:var(--serif);font-weight:800;font-size:21px;letter-spacing:1px}
+  .logo .n{color:var(--gold)}
+  .nav-cta{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1407;font-weight:800;font-size:13px;padding:9px 16px;border-radius:10px;transition:transform .2s}
+  .nav-cta:hover{transform:translateY(-2px)}
+
+  .crumb{color:var(--muted);font-size:13px;padding:20px 0 6px}
+  .crumb a:hover{color:var(--gold)}
+
+  .product{display:grid;grid-template-columns:1.05fr 1fr;gap:42px;padding:14px 0 20px}
+  @media(max-width:860px){.product{grid-template-columns:1fr;gap:26px}}
+
+  /* gallery */
+  .gallery .main{position:relative;border-radius:18px;overflow:hidden;background:#ececed;aspect-ratio:4/5;border:1px solid var(--line)}
+  .gallery .main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s,transform .5s}
+  .gallery .main:hover img{transform:scale(1.03)}
+  .badge-real{position:absolute;left:14px;bottom:14px;background:rgba(10,10,12,.8);color:var(--gold-soft);font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px}
+  .thumbs{display:flex;gap:12px;margin-top:14px}
+  .thumbs button{width:78px;height:96px;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:#ececed;cursor:pointer;padding:0;transition:border-color .25s,transform .2s}
+  .thumbs button:hover{transform:translateY(-3px)}
+  .thumbs button.active{border-color:var(--gold)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+
+  /* info */
+  .eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  .ptitle{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:700;margin:8px 0 10px;line-height:1.1}
+  .price{font-size:28px;font-weight:800}
+  .price .cur{font-size:15px;color:var(--muted);font-weight:600;margin-left:5px}
+  .desc{color:var(--muted);font-size:15px;line-height:1.6;margin:16px 0 22px}
+
+  .lbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:9px}
+  .opt-row{margin-bottom:20px}
+  .swatches{display:flex;gap:10px}
+  .swatch{width:34px;height:34px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);cursor:pointer;transition:border-color .2s}
+  .swatch.active{border-color:var(--gold)}
+  .sizes{display:flex;gap:9px;flex-wrap:wrap}
+  .size{min-width:46px;padding:10px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;color:var(--muted)}
+  .size:hover{color:var(--ink);border-color:#3a3a44}
+  .size.active{background:var(--gold);border-color:var(--gold);color:#1a1407}
+
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .qty button{width:42px;height:42px;background:transparent;border:0;color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s}
+  .qty button:hover{background:#1d1d24}
+  .qty span{min-width:38px;text-align:center;font-weight:700}
+
+  .ctas{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+  .btn-wa{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--wa);color:#04210f;font-weight:800;font-size:16px;padding:16px;border-radius:13px;transition:transform .2s,background .2s}
+  .btn-wa:hover{transform:translateY(-3px);background:var(--wa-d)}
+  .btn-ask{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14px;padding:14px;border-radius:13px;transition:border-color .25s,background .25s}
+  .btn-ask:hover{border-color:var(--gold);background:rgba(212,175,55,.06)}
+
+  .reassure{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+  .reassure div{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .reassure b{color:var(--ink);font-weight:600}
+
+  /* cross-sell */
+  .sec{padding:54px 0}
+  .sec h2{font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:22px}
+  .sec h2 span{color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.grid{grid-template-columns:1fr}}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+  .mini:hover{transform:translateY(-5px);box-shadow:0 24px 44px rgba(0,0,0,.5);border-color:#3a3a44}
+  .mini .im{aspect-ratio:4/5;background:#ececed;overflow:hidden}
+  .mini .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .mini:hover .im img{transform:scale(1.05)}
+  .mini .b{padding:14px}
+  .mini .nm{font-family:var(--serif);font-size:16px;font-weight:700}
+  .mini .pr{font-weight:800;margin-top:4px}
+  .mini .pr .c{font-size:12px;color:var(--muted);font-weight:600}
+
+  /* sticky mobile bar */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(13,13,17,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .sticky .sp{font-weight:800;font-size:17px}
+  .sticky .sp small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+  .sticky a{flex:1;max-width:230px;background:var(--wa);color:#04210f;font-weight:800;text-align:center;padding:13px;border-radius:12px;transition:background .2s}
+  .sticky a:hover{background:var(--wa-d)}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .demo-flag{position:fixed;left:12px;bottom:92px;z-index:70;background:rgba(212,175,55,.14);color:var(--gold-soft);border:1px solid rgba(212,175,55,.3);font-size:11px;font-weight:700;padding:7px 12px;border-radius:999px}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="index.html">MZANSI <span class="n">241</span></a>
+  <a class="nav-cta" href="https://wa.me/24104349552" target="_blank" rel="noopener">WhatsApp</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="crumb"><a href="index.html">Accueil</a> › <a href="index.html">Costumes</a> › Costume 3 Pièces à Carreaux</div>
+
+  <div class="product">
+    <!-- GALLERY -->
+    <div class="gallery">
+      <div class="main">
+        <img id="mainImg" src="https://files.catbox.moe/jgoefw.jpg" alt="Costume 3 pièces à carreaux">
+        <span class="badge-real">📸 Photo réelle du produit</span>
+      </div>
+      <div class="thumbs" id="thumbs">
+        <button class="active" data-src="https://files.catbox.moe/jgoefw.jpg"><img src="https://files.catbox.moe/jgoefw.jpg" alt="vue studio"></button>
+        <button data-src="https://files.catbox.moe/juavb8.jpg"><img src="https://files.catbox.moe/juavb8.jpg" alt="vue réelle"></button>
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="info">
+      <div class="eyebrow">Costume — Prestige</div>
+      <h1 class="ptitle">Costume 3 Pièces à Carreaux</h1>
+      <div class="price">85 000<span class="cur">FCFA</span></div>
+      <p class="desc">Costume 3 pièces coupe slim, motif à carreaux bleu-gris. Sourcé en Afrique du Sud (MERSAN Slim Fit). Élégant pour cérémonies, mariages et grandes occasions. Livré tel que vous le voyez.</p>
+
+      <div class="opt-row">
+        <div class="lbl">Couleur — Bleu-gris</div>
+        <div class="swatches">
+          <span class="swatch active" style="background:#6b7a90" title="Bleu-gris"></span>
+          <span class="swatch" style="background:#1c2733" title="Bleu nuit"></span>
+        </div>
+      </div>
+
+      <div class="opt-row">
+        <div class="lbl">Taille &nbsp;·&nbsp; <a href="https://wa.me/24104349552?text=Bonjour%20Mzansi%20241%2C%20besoin%20d%27aide%20sur%20les%20tailles" style="color:var(--gold);font-weight:600;text-transform:none;letter-spacing:0" target="_blank">guide des tailles</a></div>
+        <div class="sizes" id="sizes">
+          <div class="size">46</div><div class="size active">48</div><div class="size">50</div><div class="size">52</div><div class="size">54</div>
+        </div>
+      </div>
+
+      <div class="opt-row">
+        <div class="lbl">Quantité</div>
+        <div class="qty"><button id="minus">−</button><span id="qv">1</span><button id="plus">+</button></div>
+      </div>
+
+      <div class="ctas">
+        <a class="btn-wa" id="orderBtn" href="#" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#04210f"><path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1A7.9 7.9 0 0 0 12 20a7.94 7.94 0 0 0 5.6-13.7ZM12 18.6c-1.2 0-2.4-.3-3.4-.9l-.2-.1-2.5.7.7-2.4-.2-.3A6.6 6.6 0 1 1 12 18.6Zm3.6-4.9c-.2-.1-1.2-.6-1.3-.6-.2-.1-.3-.1-.4.1l-.6.7c-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.3-.3c.1-.1.1-.2.2-.3 0-.1 0-.2 0-.3l-.6-1.4c-.1-.4-.3-.3-.4-.3h-.3c-.1 0-.3 0-.5.2-.2.2-.6.6-.6 1.4 0 .9.6 1.7.7 1.8.1.1 1.3 2 3.1 2.8.4.2.8.3 1 .4.4.1.8.1 1.1.1.3-.1 1.1-.5 1.3-.9.2-.4.2-.8.1-.9 0 0-.1-.1-.3-.1Z"/></svg>
+          Commander sur WhatsApp
+        </a>
+        <a class="btn-ask" href="https://wa.me/24104349552?text=Bonjour%20Mzansi%20241%2C%20je%20cherche%20un%20article%20qui%20n%27est%20pas%20dans%20la%20liste%20%3A%20" target="_blank" rel="noopener">
+          🔎 Vous ne trouvez pas ? Demander un autre article
+        </a>
+      </div>
+
+      <div class="reassure">
+        <div>🇿🇦 <b>Importé d'Afrique du Sud</b></div>
+        <div>🚚 <b>Livré partout au Gabon</b></div>
+        <div>📸 <b>Photo réelle = produit reçu</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CROSS SELL -->
+  <section class="sec">
+    <h2 class="reveal">Vous aimerez <span>aussi</span></h2>
+    <div class="grid">
+      <a class="mini reveal" href="produit.html"><div class="im"><img src="https://files.catbox.moe/r7u9gi.jpg" alt="Smoking noir velours"></div><div class="b"><div class="nm">Smoking à Revers Velours</div><div class="pr">85 000 <span class="c">FCFA</span></div></div></a>
+      <a class="mini reveal" href="produit.html"><div class="im"><img src="https://files.catbox.moe/4zbrmg.jpg" alt="Veste safari navy"></div><div class="b"><div class="nm">Veste Safari Boutons Dorés</div><div class="pr">65 000 <span class="c">FCFA</span></div></div></a>
+      <a class="mini reveal" href="index.html"><div class="im"><img src="https://files.catbox.moe/jgoefw.jpg" alt="Voir toute la collection"></div><div class="b"><div class="nm">Voir toute la collection</div><div class="pr"><span class="c">Catalogue complet →</span></div></div></a>
+    </div>
+  </section>
+</div>
+
+<!-- STICKY MOBILE BAR -->
+<div class="sticky">
+  <div class="sp">85 000 FCFA<small>Costume 3 pièces · carreaux</small></div>
+  <a id="stickyBtn" href="#" target="_blank" rel="noopener">Commander</a>
+</div>
+
+<div class="demo-flag">⚡ Démo — fiche produit (prix provisoires)</div>
+
+<script>
+  const WA="24104349552";
+  const PRODUCT="Costume 3 Pièces à Carreaux";
+  const PRICE="85 000 FCFA";
+
+  // thumbnail swap
+  const mainImg=document.getElementById('mainImg');
+  document.querySelectorAll('#thumbs button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#thumbs button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      mainImg.style.opacity=0;
+      setTimeout(()=>{mainImg.src=b.dataset.src;mainImg.style.opacity=1;},180);
+    });
+  });
+
+  // size + color selection
+  document.querySelectorAll('#sizes .size').forEach(s=>s.addEventListener('click',()=>{
+    document.querySelectorAll('#sizes .size').forEach(x=>x.classList.remove('active'));s.classList.add('active');updateLink();
+  }));
+  document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{
+    document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));s.classList.add('active');
+  }));
+
+  // qty
+  let q=1;const qv=document.getElementById('qv');
+  document.getElementById('plus').onclick=()=>{q++;qv.textContent=q;updateLink();};
+  document.getElementById('minus').onclick=()=>{if(q>1){q--;qv.textContent=q;updateLink();}};
+
+  // WhatsApp prefilled order link (with size + qty)
+  function updateLink(){
+    const size=document.querySelector('#sizes .size.active')?.textContent||'';
+    const msg=encodeURIComponent(`Bonjour Mzansi 241, je commande : ${PRODUCT} — Taille ${size} — Quantité ${q} (${PRICE}).`);
+    const href=`https://wa.me/${WA}?text=${msg}`;
+    document.getElementById('orderBtn').href=href;
+    document.getElementById('stickyBtn').href=href;
+  }
+  updateLink();
+
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
